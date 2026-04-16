@@ -5,19 +5,39 @@ from loguru import logger
 
 from api.constants import MPS_API_URL
 from api.services.configuration.registry import ServiceProviders
-from pipecat.services.assemblyai.stt import AssemblyAISTTService, AssemblyAISTTSettings
-from pipecat.services.aws.llm import AWSBedrockLLMService, AWSBedrockLLMSettings
-from pipecat.services.azure.llm import AzureLLMService, AzureLLMSettings
-from pipecat.services.cartesia.stt import CartesiaSTTService
+try:
+    from pipecat.services.assemblyai.stt import AssemblyAISTTService, AssemblyAISTTSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.aws.llm import AWSBedrockLLMService, AWSBedrockLLMSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.azure.llm import AzureLLMService, AzureLLMSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.cartesia.stt import CartesiaSTTService
+except ImportError:
+    pass
+
 from pipecat.services.cartesia.tts import (
     CartesiaTTSService,
     CartesiaTTSSettings,
     GenerationConfig,
 )
-from pipecat.services.deepgram.flux.stt import (
-    DeepgramFluxSTTService,
-    DeepgramFluxSTTSettings,
-)
+try:
+    from pipecat.services.deepgram.flux.stt import (
+        DeepgramFluxSTTService,
+        DeepgramFluxSTTSettings,
+    )
+except ImportError:
+    pass
+
 from pipecat.services.deepgram.stt import DeepgramSTTService, DeepgramSTTSettings
 from pipecat.services.deepgram.tts import DeepgramTTSService, DeepgramTTSSettings
 # Autonomy Voice managed services (optional - only available with MPS service key)
@@ -32,9 +52,21 @@ except ImportError:
     AutonomyVoiceTTSService = None
     AutonomyVoiceTTSSettings = None
 from pipecat.services.elevenlabs.tts import ElevenLabsTTSService, ElevenLabsTTSSettings
-from pipecat.services.gladia.stt import GladiaSTTService, GladiaSTTSettings
-from pipecat.services.google.llm import GoogleLLMService, GoogleLLMSettings
-from pipecat.services.groq.llm import GroqLLMService, GroqLLMSettings
+try:
+    from pipecat.services.gladia.stt import GladiaSTTService, GladiaSTTSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.google.llm import GoogleLLMService, GoogleLLMSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.groq.llm import GroqLLMService, GroqLLMSettings
+except ImportError:
+    pass
+
 from pipecat.services.openai.base_llm import OpenAILLMSettings
 from pipecat.services.openai.llm import OpenAILLMService
 from pipecat.services.openai.stt import (
@@ -42,17 +74,49 @@ from pipecat.services.openai.stt import (
     OpenAISTTSettings,
 )
 from pipecat.services.openai.tts import OpenAITTSService, OpenAITTSSettings
-from pipecat.services.openrouter.llm import OpenRouterLLMService, OpenRouterLLMSettings
-from pipecat.services.rime.tts import RimeTTSService, RimeTTSSettings
-from pipecat.services.sarvam.stt import SarvamSTTService, SarvamSTTSettings
-from pipecat.services.sarvam.tts import SarvamTTSService, SarvamTTSSettings
-from pipecat.services.speaches.llm import SpeachesLLMService, SpeachesLLMSettings
-from pipecat.services.speaches.stt import SpeachesSTTService, SpeachesSTTSettings
-from pipecat.services.speaches.tts import SpeachesTTSService, SpeachesTTSSettings
-from pipecat.services.speechmatics.stt import (
-    SpeechmaticsSTTService,
-    SpeechmaticsSTTSettings,
-)
+try:
+    from pipecat.services.openrouter.llm import OpenRouterLLMService, OpenRouterLLMSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.rime.tts import RimeTTSService, RimeTTSSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.sarvam.stt import SarvamSTTService, SarvamSTTSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.sarvam.tts import SarvamTTSService, SarvamTTSSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.speaches.llm import SpeachesLLMService, SpeachesLLMSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.speaches.stt import SpeachesSTTService, SpeachesSTTSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.speaches.tts import SpeachesTTSService, SpeachesTTSSettings
+except ImportError:
+    pass
+
+try:
+    from pipecat.services.speechmatics.stt import (
+        SpeechmaticsSTTService,
+        SpeechmaticsSTTSettings,
+    )
+except ImportError:
+    pass
+
 from pipecat.transcriptions.language import Language
 from pipecat.utils.text.xml_function_tag_filter import XMLFunctionTagFilter
 
