@@ -14,7 +14,7 @@ interface OnboardingContextType {
     resetOnboarding: () => void;
 }
 
-const ONBOARDING_STORAGE_KEY = 'autonomy-voice_onboarding_state';
+const ONBOARDING_STORAGE_KEY = 'autonomy_voice_onboarding_state';
 
 const defaultState: OnboardingState = {
     seenTooltips: [],

@@ -1102,11 +1102,11 @@ export type CurrentUsageResponse = {
     /**
      * Used Autonomy Voice Tokens
      */
-    used_autonomy-voice_tokens: number;
+    used_autonomy_voice_tokens: number;
     /**
      * Quota Autonomy Voice Tokens
      */
-    quota_autonomy-voice_tokens: number;
+    quota_autonomy_voice_tokens: number;
     /**
      * Percentage Used
      */
@@ -1196,7 +1196,7 @@ export type DailyUsageBreakdownResponse = {
     /**
      * Total Autonomy Voice Tokens
      */
-    total_autonomy-voice_tokens: number;
+    total_autonomy_voice_tokens: number;
     /**
      * Currency
      */
@@ -1222,7 +1222,7 @@ export type DailyUsageItem = {
     /**
      * Autonomy Voice Tokens
      */
-    autonomy-voice_tokens: number;
+    autonomy_voice_tokens: number;
     /**
      * Call Count
      */
@@ -3211,7 +3211,7 @@ export type UsageHistoryResponse = {
     /**
      * Total Autonomy Voice Tokens
      */
-    total_autonomy-voice_tokens: number;
+    total_autonomy_voice_tokens: number;
     /**
      * Total Duration Seconds
      */
@@ -3801,7 +3801,7 @@ export type WorkflowRunUsageResponse = {
     /**
      * Autonomy Voice Token Usage
      */
-    autonomy-voice_token_usage: number;
+    autonomy_voice_token_usage: number;
     /**
      * Call Duration Seconds
      */
