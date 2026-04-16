@@ -20,9 +20,17 @@ from pipecat.services.deepgram.flux.stt import (
 )
 from pipecat.services.deepgram.stt import DeepgramSTTService, DeepgramSTTSettings
 from pipecat.services.deepgram.tts import DeepgramTTSService, DeepgramTTSSettings
-from pipecat.services.dograh.llm import DograhLLMService as AutonomyVoiceLLMService
-from pipecat.services.dograh.stt import DograhSTTService as AutonomyVoiceSTTService, DograhSTTSettings as AutonomyVoiceSTTSettings
-from pipecat.services.dograh.tts import DograhTTSService as AutonomyVoiceTTSService, DograhTTSSettings as AutonomyVoiceTTSSettings
+# Autonomy Voice managed services (optional - only available with MPS service key)
+try:
+    from pipecat.services.dograh.llm import DograhLLMService as AutonomyVoiceLLMService
+    from pipecat.services.dograh.stt import DograhSTTService as AutonomyVoiceSTTService, DograhSTTSettings as AutonomyVoiceSTTSettings
+    from pipecat.services.dograh.tts import DograhTTSService as AutonomyVoiceTTSService, DograhTTSSettings as AutonomyVoiceTTSSettings
+except ImportError:
+    AutonomyVoiceLLMService = None
+    AutonomyVoiceSTTService = None
+    AutonomyVoiceSTTSettings = None
+    AutonomyVoiceTTSService = None
+    AutonomyVoiceTTSSettings = None
 from pipecat.services.elevenlabs.tts import ElevenLabsTTSService, ElevenLabsTTSSettings
 from pipecat.services.gladia.stt import GladiaSTTService, GladiaSTTSettings
 from pipecat.services.google.llm import GoogleLLMService, GoogleLLMSettings
