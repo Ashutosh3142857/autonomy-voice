@@ -63,7 +63,10 @@ try:
     from pipecat.audio.turn.smart_turn.local_smart_turn_v3 import LocalSmartTurnAnalyzerV3
 from pipecat.audio.vad.silero import SileroVADAnalyzer
 from pipecat.audio.vad.vad_analyzer import VADParams
-from pipecat.extensions.voicemail.voicemail_detector import VoicemailDetector
+try:
+    from pipecat.extensions.voicemail.voicemail_detector import VoicemailDetector
+except (ImportError, AttributeError):
+    pass
 from pipecat.pipeline.base_task import PipelineTaskParams
 from pipecat.processors.aggregators.llm_response_universal import (
     LLMAssistantAggregatorParams,
@@ -71,25 +74,43 @@ from pipecat.processors.aggregators.llm_response_universal import (
     LLMUserAggregatorParams,
 )
 from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
-from pipecat.turns.user_mute import (
+try:
+    from pipecat.turns.user_mute import (
     CallbackUserMuteStrategy,
+except (ImportError, AttributeError):
+    pass
     FunctionCallUserMuteStrategy,
     MuteUntilFirstBotCompleteUserMuteStrategy,
 )
-from pipecat.turns.user_start import (
+try:
+    from pipecat.turns.user_start import (
     ExternalUserTurnStartStrategy,
+except (ImportError, AttributeError):
+    pass
     TranscriptionUserTurnStartStrategy,
 )
-from pipecat.turns.user_start.vad_user_turn_start_strategy import (
+try:
+    from pipecat.turns.user_start.vad_user_turn_start_strategy import (
     VADUserTurnStartStrategy,
+except (ImportError, AttributeError):
+    pass
 )
-from pipecat.turns.user_stop import (
+try:
+    from pipecat.turns.user_stop import (
     ExternalUserTurnStopStrategy,
+except (ImportError, AttributeError):
+    pass
     SpeechTimeoutUserTurnStopStrategy,
     TurnAnalyzerUserTurnStopStrategy,
 )
-from pipecat.turns.user_turn_strategies import UserTurnStrategies
-from pipecat.utils.enums import EndTaskReason, RealtimeFeedbackType
+try:
+    from pipecat.turns.user_turn_strategies import UserTurnStrategies
+except (ImportError, AttributeError):
+    pass
+try:
+    from pipecat.utils.enums import EndTaskReason, RealtimeFeedbackType
+except (ImportError, AttributeError):
+    pass
 
 # pipecat.utils.run_context is from Dograh's private fork — provide stubs
 try:

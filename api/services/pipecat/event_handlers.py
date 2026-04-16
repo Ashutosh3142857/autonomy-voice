@@ -24,7 +24,10 @@ from pipecat.frames.frames import (
 )
 from pipecat.pipeline.task import PipelineTask
 from pipecat.processors.audio.audio_buffer_processor import AudioBufferProcessor
-from pipecat.utils.enums import EndTaskReason
+try:
+    from pipecat.utils.enums import EndTaskReason
+except (ImportError, AttributeError):
+    pass
 
 
 async def _capture_call_event(

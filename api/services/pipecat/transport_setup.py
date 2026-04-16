@@ -21,11 +21,26 @@ from api.services.telephony.providers.twilio_call_strategies import (
 )
 from pipecat.audio.mixers.silence_mixer import SilenceAudioMixer
 from pipecat.audio.mixers.soundfile_mixer import SoundfileMixer
-from pipecat.serializers.asterisk import AsteriskFrameSerializer
-from pipecat.serializers.telnyx import TelnyxFrameSerializer
-from pipecat.serializers.twilio import TwilioFrameSerializer
-from pipecat.serializers.vobiz import VobizFrameSerializer
-from pipecat.serializers.vonage import VonageFrameSerializer
+try:
+    from pipecat.serializers.asterisk import AsteriskFrameSerializer
+except (ImportError, AttributeError):
+    pass
+try:
+    from pipecat.serializers.telnyx import TelnyxFrameSerializer
+except (ImportError, AttributeError):
+    pass
+try:
+    from pipecat.serializers.twilio import TwilioFrameSerializer
+except (ImportError, AttributeError):
+    pass
+try:
+    from pipecat.serializers.vobiz import VobizFrameSerializer
+except (ImportError, AttributeError):
+    pass
+try:
+    from pipecat.serializers.vonage import VonageFrameSerializer
+except (ImportError, AttributeError):
+    pass
 from pipecat.transports.base_transport import TransportParams
 from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
 from pipecat.transports.smallwebrtc.transport import SmallWebRTCTransport

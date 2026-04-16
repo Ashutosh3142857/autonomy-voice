@@ -1,6 +1,9 @@
 from typing import List
 
-from pipecat.utils.enums import RealtimeFeedbackType
+try:
+    from pipecat.utils.enums import RealtimeFeedbackType
+except (ImportError, AttributeError):
+    pass
 
 
 def generate_transcript_text(events: List[dict]) -> str:

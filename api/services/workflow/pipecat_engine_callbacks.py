@@ -18,7 +18,10 @@ from loguru import logger
 from pipecat.frames.frames import (
     LLMMessagesAppendFrame,
 )
-from pipecat.utils.enums import EndTaskReason
+try:
+    from pipecat.utils.enums import EndTaskReason
+except (ImportError, AttributeError):
+    pass
 
 if TYPE_CHECKING:
     from api.services.workflow.pipecat_engine import PipecatEngine

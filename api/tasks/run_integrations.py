@@ -14,7 +14,10 @@ from api.services.pipecat.tracing_config import register_org_langfuse_credential
 from api.services.workflow.qa import run_per_node_qa_analysis
 from api.utils.credential_auth import build_auth_header
 from api.utils.template_renderer import render_template
-from pipecat.utils.enums import EndTaskReason
+try:
+    from pipecat.utils.enums import EndTaskReason
+except (ImportError, AttributeError):
+    pass
 
 # pipecat.utils.run_context is from Dograh's private fork — provide stubs
 try:

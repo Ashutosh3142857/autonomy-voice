@@ -25,11 +25,16 @@ try:
 except ImportError:
     pass
 
-from pipecat.services.cartesia.tts import (
-    CartesiaTTSService,
-    CartesiaTTSSettings,
-    GenerationConfig,
-)
+try:
+    from pipecat.services.cartesia.tts import (
+        CartesiaTTSService,
+        CartesiaTTSSettings,
+        GenerationConfig,
+    )
+except ImportError:
+    CartesiaTTSService = None
+    CartesiaTTSSettings = None
+    GenerationConfig = None
 try:
     from pipecat.services.deepgram.flux.stt import (
         DeepgramFluxSTTService,
@@ -117,8 +122,14 @@ try:
 except ImportError:
     pass
 
-from pipecat.transcriptions.language import Language
-from pipecat.utils.text.xml_function_tag_filter import XMLFunctionTagFilter
+try:
+    from pipecat.transcriptions.language import Language
+except ImportError:
+    Language = None
+try:
+    from pipecat.utils.text.xml_function_tag_filter import XMLFunctionTagFilter
+except ImportError:
+    XMLFunctionTagFilter = None
 
 if TYPE_CHECKING:
     from api.services.pipecat.audio_config import AudioConfig

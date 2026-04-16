@@ -28,13 +28,22 @@ from api.services.workflow.tools.custom_tool import (
     execute_http_tool,
     tool_to_function_schema,
 )
-from pipecat.adapters.schemas.function_schema import FunctionSchema
+try:
+    from pipecat.adapters.schemas.function_schema import FunctionSchema
+except (ImportError, AttributeError):
+    pass
 from pipecat.frames.frames import (
     FunctionCallResultProperties,
     TTSSpeakFrame,
 )
-from pipecat.services.llm_service import FunctionCallParams
-from pipecat.utils.enums import EndTaskReason
+try:
+    from pipecat.services.llm_service import FunctionCallParams
+except (ImportError, AttributeError):
+    pass
+try:
+    from pipecat.utils.enums import EndTaskReason
+except (ImportError, AttributeError):
+    pass
 
 if TYPE_CHECKING:
     from api.services.workflow.pipecat_engine import PipecatEngine

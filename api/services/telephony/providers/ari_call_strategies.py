@@ -7,7 +7,10 @@ from typing import Any, Dict
 
 from loguru import logger
 
-from pipecat.serializers.call_strategies import HangupStrategy, TransferStrategy
+try:
+    from pipecat.serializers.call_strategies import HangupStrategy, TransferStrategy
+except (ImportError, AttributeError):
+    pass
 
 
 class ARIBridgeSwapStrategy(TransferStrategy):

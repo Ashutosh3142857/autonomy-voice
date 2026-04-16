@@ -6,7 +6,10 @@ from api.services.workflow.disposition_mapper import (
     get_organization_id_from_workflow_run,
 )
 from api.services.workflow.workflow import Node, WorkflowGraph
-from pipecat.adapters.schemas.tools_schema import ToolsSchema
+try:
+    from pipecat.adapters.schemas.tools_schema import ToolsSchema
+except (ImportError, AttributeError):
+    pass
 from pipecat.frames.frames import (
     BotStartedSpeakingFrame,
     BotStoppedSpeakingFrame,
@@ -17,16 +20,28 @@ from pipecat.frames.frames import (
 )
 from pipecat.pipeline.task import PipelineTask
 from pipecat.processors.aggregators.llm_context import LLMContext
-from pipecat.services.llm_service import FunctionCallParams
-from pipecat.services.settings import LLMSettings
-from pipecat.utils.enums import EndTaskReason
+try:
+    from pipecat.services.llm_service import FunctionCallParams
+except (ImportError, AttributeError):
+    pass
+try:
+    from pipecat.services.settings import LLMSettings
+except (ImportError, AttributeError):
+    pass
+try:
+    from pipecat.utils.enums import EndTaskReason
+except (ImportError, AttributeError):
+    pass
 
 if TYPE_CHECKING:
     from pipecat.frames.frames import Frame
     from pipecat.services.anthropic.llm import AnthropicLLMService
     from pipecat.services.google.llm import GoogleLLMService
     from pipecat.services.openai.llm import OpenAILLMService
-    from pipecat.utils.tracing.tracing_context import TracingContext
+    try:
+        from pipecat.utils.tracing.tracing_context import TracingContext
+    except (ImportError, AttributeError):
+        pass
 
     LLMService = Union[OpenAILLMService, AnthropicLLMService, GoogleLLMService]
 

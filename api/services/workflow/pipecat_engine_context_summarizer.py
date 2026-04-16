@@ -9,11 +9,17 @@ from opentelemetry import trace
 
 from api.services.pipecat.tracing_config import ensure_tracing
 from pipecat.frames.frames import LLMContextSummaryRequestFrame
-from pipecat.utils.context.llm_context_summarization import (
+try:
+    from pipecat.utils.context.llm_context_summarization import (
     LLMContextSummarizationUtil,
+except (ImportError, AttributeError):
+    pass
     LLMContextSummaryConfig,
 )
-from pipecat.utils.tracing.service_attributes import add_llm_span_attributes
+try:
+    from pipecat.utils.tracing.service_attributes import add_llm_span_attributes
+except (ImportError, AttributeError):
+    pass
 
 if TYPE_CHECKING:
     from api.services.workflow.pipecat_engine import PipecatEngine

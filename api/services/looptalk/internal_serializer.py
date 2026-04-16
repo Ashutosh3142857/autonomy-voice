@@ -13,7 +13,10 @@ from pipecat.frames.frames import (
     InputAudioRawFrame,
     OutputAudioRawFrame,
 )
-from pipecat.serializers.base_serializer import FrameSerializer
+try:
+    from pipecat.serializers.base_serializer import FrameSerializer
+except (ImportError, AttributeError):
+    pass
 
 
 class InternalFrameSerializer(FrameSerializer):

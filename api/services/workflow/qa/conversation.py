@@ -3,7 +3,10 @@
 from collections import OrderedDict
 from datetime import datetime
 
-from pipecat.utils.enums import RealtimeFeedbackType
+try:
+    from pipecat.utils.enums import RealtimeFeedbackType
+except (ImportError, AttributeError):
+    pass
 
 
 def _safe_parse_timestamp(event: dict) -> datetime | None:

@@ -1,6 +1,9 @@
 """Call metrics computation from raw event logs."""
 
-from pipecat.utils.enums import RealtimeFeedbackType
+try:
+    from pipecat.utils.enums import RealtimeFeedbackType
+except (ImportError, AttributeError):
+    pass
 
 
 def compute_call_metrics(

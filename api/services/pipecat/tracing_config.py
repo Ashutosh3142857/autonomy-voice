@@ -11,7 +11,10 @@ from api.constants import (
     LANGFUSE_PUBLIC_KEY,
     LANGFUSE_SECRET_KEY,
 )
-from pipecat.utils.tracing.setup import setup_tracing
+try:
+    from pipecat.utils.tracing.setup import setup_tracing
+except (ImportError, AttributeError):
+    pass
 
 # pipecat.utils.run_context is from Dograh's private fork — provide stubs
 try:

@@ -49,8 +49,14 @@ from pipecat.frames.frames import (
 from pipecat.metrics.metrics import TTFBMetricsData
 from pipecat.observers.base_observer import BaseObserver, FramePushed
 from pipecat.processors.frame_processor import FrameDirection
-from pipecat.utils.enums import RealtimeFeedbackType
-from pipecat.utils.time import nanoseconds_to_seconds
+try:
+    from pipecat.utils.enums import RealtimeFeedbackType
+except (ImportError, AttributeError):
+    pass
+try:
+    from pipecat.utils.time import nanoseconds_to_seconds
+except (ImportError, AttributeError):
+    pass
 
 
 class RealtimeFeedbackObserver(BaseObserver):

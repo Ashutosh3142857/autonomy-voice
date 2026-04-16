@@ -4,7 +4,10 @@ from typing import Any, Dict
 
 from loguru import logger
 
-from pipecat.serializers.call_strategies import HangupStrategy
+try:
+    from pipecat.serializers.call_strategies import HangupStrategy
+except (ImportError, AttributeError):
+    pass
 
 
 class CloudonixHangupStrategy(HangupStrategy):

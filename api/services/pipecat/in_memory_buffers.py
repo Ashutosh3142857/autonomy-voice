@@ -7,7 +7,10 @@ from typing import List, Optional
 from loguru import logger
 
 from api.utils.transcript import generate_transcript_text as _generate_transcript_text
-from pipecat.utils.enums import RealtimeFeedbackType
+try:
+    from pipecat.utils.enums import RealtimeFeedbackType
+except (ImportError, AttributeError):
+    pass
 
 
 class InMemoryAudioBuffer:

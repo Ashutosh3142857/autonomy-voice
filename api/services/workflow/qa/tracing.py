@@ -124,7 +124,10 @@ def create_node_summary_trace(
         from opentelemetry.context import Context
 
         from api.services.pipecat.tracing_config import ensure_tracing
-        from pipecat.utils.tracing.service_attributes import add_llm_span_attributes
+        try:
+            from pipecat.utils.tracing.service_attributes import add_llm_span_attributes
+        except (ImportError, AttributeError):
+            pass
 
         if not ensure_tracing():
             return None
