@@ -10,7 +10,18 @@ from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.task import PipelineParams, PipelineTask
 from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.processors.audio.audio_buffer_processor import AudioBufferProcessor
-from pipecat.utils.run_context import turn_var
+
+# pipecat.utils.run_context is from Dograh's private fork — provide stubs
+try:
+    from pipecat.utils.run_context import run_id_var, set_current_run_id, set_current_org_id, get_current_org_id, turn_var
+except ImportError:
+    from contextvars import ContextVar
+    run_id_var: ContextVar = ContextVar("run_id", default=None)
+    turn_var: ContextVar = ContextVar("turn", default=None)
+    def set_current_run_id(v): run_id_var.set(v)
+    def set_current_org_id(v): pass
+    def get_current_org_id(): return None
+
 
 
 def create_pipeline_components(audio_config: AudioConfig):

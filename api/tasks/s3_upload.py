@@ -7,7 +7,18 @@ from api.db import db_client
 from api.services.pricing.workflow_run_cost import calculate_workflow_run_cost
 from api.services.storage import get_current_storage_backend, storage_fs
 from api.tasks.run_integrations import run_integrations_post_workflow_run
-from pipecat.utils.run_context import set_current_run_id
+
+# pipecat.utils.run_context is from Dograh's private fork — provide stubs
+try:
+    from pipecat.utils.run_context import run_id_var, set_current_run_id, set_current_org_id, get_current_org_id, turn_var
+except ImportError:
+    from contextvars import ContextVar
+    run_id_var: ContextVar = ContextVar("run_id", default=None)
+    turn_var: ContextVar = ContextVar("turn", default=None)
+    def set_current_run_id(v): run_id_var.set(v)
+    def set_current_org_id(v): pass
+    def get_current_org_id(): return None
+
 
 
 async def upload_voicemail_audio_to_s3(

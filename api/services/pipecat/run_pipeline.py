@@ -57,8 +57,10 @@ from api.services.pipecat.ws_sender_registry import get_ws_sender
 from api.services.workflow.dto import ReactFlowDTO
 from api.services.workflow.pipecat_engine import PipecatEngine
 from api.services.workflow.workflow import WorkflowGraph
-from pipecat.audio.turn.smart_turn.base_smart_turn import SmartTurnParams
-from pipecat.audio.turn.smart_turn.local_smart_turn_v3 import LocalSmartTurnAnalyzerV3
+try:
+    from pipecat.audio.turn.smart_turn.base_smart_turn import SmartTurnParams
+try:
+    from pipecat.audio.turn.smart_turn.local_smart_turn_v3 import LocalSmartTurnAnalyzerV3
 from pipecat.audio.vad.silero import SileroVADAnalyzer
 from pipecat.audio.vad.vad_analyzer import VADParams
 from pipecat.extensions.voicemail.voicemail_detector import VoicemailDetector
@@ -88,7 +90,18 @@ from pipecat.turns.user_stop import (
 )
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.utils.enums import EndTaskReason, RealtimeFeedbackType
-from pipecat.utils.run_context import set_current_org_id, set_current_run_id
+
+# pipecat.utils.run_context is from Dograh's private fork — provide stubs
+try:
+    from pipecat.utils.run_context import run_id_var, set_current_run_id, set_current_org_id, get_current_org_id, turn_var
+except ImportError:
+    from contextvars import ContextVar
+    run_id_var: ContextVar = ContextVar("run_id", default=None)
+    turn_var: ContextVar = ContextVar("turn", default=None)
+    def set_current_run_id(v): run_id_var.set(v)
+    def set_current_org_id(v): pass
+    def get_current_org_id(): return None
+
 
 # Setup tracing if enabled
 ensure_tracing()

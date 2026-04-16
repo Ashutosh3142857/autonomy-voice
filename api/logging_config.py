@@ -15,7 +15,12 @@ from api.constants import (
 )
 from api.enums import Environment
 from api.utils.worker import get_worker_id, is_worker_process
-from pipecat.utils.run_context import run_id_var
+# run_id_var from Dograh's private pipecat fork — provide a fallback for OSS
+try:
+    from pipecat.utils.run_context import run_id_var
+except ImportError:
+    from contextvars import ContextVar
+    run_id_var: ContextVar = ContextVar("run_id", default=None)
 
 # Track if logging has been initialized
 _logging_initialized = False

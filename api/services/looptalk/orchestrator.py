@@ -14,11 +14,22 @@ from api.services.looptalk.internal_transport import (
 )
 from api.services.pipecat.transport_setup import create_internal_transport
 from pipecat.pipeline.task import PipelineTask
-from pipecat.utils.run_context import set_current_run_id
 
 from .core.pipeline_builder import LoopTalkPipelineBuilder
 from .core.recording_manager import RecordingManager
 from .core.session_manager import SessionManager
+
+# pipecat.utils.run_context is from Dograh's private fork — provide stubs
+try:
+    from pipecat.utils.run_context import run_id_var, set_current_run_id, set_current_org_id, get_current_org_id, turn_var
+except ImportError:
+    from contextvars import ContextVar
+    run_id_var: ContextVar = ContextVar("run_id", default=None)
+    turn_var: ContextVar = ContextVar("turn", default=None)
+    def set_current_run_id(v): run_id_var.set(v)
+    def set_current_org_id(v): pass
+    def get_current_org_id(): return None
+
 
 
 class LoopTalkTestOrchestrator:
