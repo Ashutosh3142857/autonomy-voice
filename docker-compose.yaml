@@ -61,8 +61,8 @@ services:
 
   api:
     build:
-      context: ./api
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: api/Dockerfile
     volumes:
       - shared-tmp:/tmp
     environment:
@@ -109,8 +109,8 @@ services:
 
   ui:
     build:
-      context: ./ui
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: ui/Dockerfile
     environment:
       BACKEND_URL: "http://api:8000"
       NODE_ENV: "production"
