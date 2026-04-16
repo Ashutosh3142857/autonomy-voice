@@ -25,6 +25,8 @@ from scipy.io import wavfile
 
 try:
     from pipecat.audio.turn.smart_turn.local_smart_turn_v2 import LocalSmartTurnAnalyzerV2
+except (ImportError, AttributeError):
+    LocalSmartTurnAnalyzerV2 = None
 
 LOG_LEVEL = (
     logging.DEBUG

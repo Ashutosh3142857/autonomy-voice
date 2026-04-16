@@ -19,17 +19,31 @@ from api.services.telephony.providers.twilio_call_strategies import (
     TwilioConferenceStrategy,
     TwilioHangupStrategy,
 )
-from pipecat.audio.mixers.silence_mixer import SilenceAudioMixer
-from pipecat.audio.mixers.soundfile_mixer import SoundfileMixer
+try:
+    from pipecat.audio.mixers.silence_mixer import SilenceAudioMixer
+except (ImportError, AttributeError):
+    SilenceAudioMixer = None
+try:
+    from pipecat.audio.mixers.soundfile_mixer import SoundfileMixer
+except (ImportError, AttributeError):
+    SoundfileMixer = None
 
 
 
 
 
-from pipecat.transports.base_transport import TransportParams
-from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
-from pipecat.transports.smallwebrtc.transport import SmallWebRTCTransport
-from pipecat.transports.websocket.fastapi import (
+try:
+    from pipecat.transports.base_transport import TransportParams
+except (ImportError, AttributeError):
+    TransportParams = object
+try:
+    from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
+except (ImportError, AttributeError):
+    SmallWebRTCConnection = None
+try:
+    from pipecat.transports.smallwebrtc.transport import SmallWebRTCTransport
+except (ImportError, AttributeError):
+    SmallWebRTCTransport = None
 try:
     from pipecat.serializers.asterisk import AsteriskFrameSerializer
     from pipecat.serializers.telnyx import TelnyxFrameSerializer
@@ -42,9 +56,15 @@ except (ImportError, AttributeError):
     TwilioFrameSerializer = None
     VobizFrameSerializer = None
     VonageFrameSerializer = None
-    FastAPIWebsocketParams,
-    FastAPIWebsocketTransport,
-)
+
+try:
+    from pipecat.transports.websocket.fastapi import (
+        FastAPIWebsocketParams,
+        FastAPIWebsocketTransport,
+    )
+except (ImportError, AttributeError):
+    FastAPIWebsocketParams = None
+    FastAPIWebsocketTransport = None
 
 librnnoise_path = os.path.normpath(
     str(APP_ROOT_DIR / "native" / "rnnoise" / "librnnoise.so")

@@ -59,13 +59,16 @@ from api.services.workflow.pipecat_engine import PipecatEngine
 from api.services.workflow.workflow import WorkflowGraph
 try:
     from pipecat.audio.turn.smart_turn.base_smart_turn import SmartTurnParams
-try:
     from pipecat.audio.turn.smart_turn.local_smart_turn_v3 import LocalSmartTurnAnalyzerV3
+except (ImportError, AttributeError):
+    SmartTurnParams = None
+    LocalSmartTurnAnalyzerV3 = None
 from pipecat.audio.vad.silero import SileroVADAnalyzer
 from pipecat.audio.vad.vad_analyzer import VADParams
 try:
     from pipecat.extensions.voicemail.voicemail_detector import VoicemailDetector
 except (ImportError, AttributeError):
+    VoicemailDetector = None
     pass
 from pipecat.pipeline.base_task import PipelineTaskParams
 from pipecat.processors.aggregators.llm_response_universal import (
@@ -76,41 +79,50 @@ from pipecat.processors.aggregators.llm_response_universal import (
 from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
 try:
     from pipecat.turns.user_mute import (
-    CallbackUserMuteStrategy,
+        CallbackUserMuteStrategy,
+        FunctionCallUserMuteStrategy,
+        MuteUntilFirstBotCompleteUserMuteStrategy,
+    )
 except (ImportError, AttributeError):
-    pass
-    FunctionCallUserMuteStrategy,
-    MuteUntilFirstBotCompleteUserMuteStrategy,
-)
+    CallbackUserMuteStrategy = None
+    FunctionCallUserMuteStrategy = None
+    MuteUntilFirstBotCompleteUserMuteStrategy = None
 try:
     from pipecat.turns.user_start import (
-    ExternalUserTurnStartStrategy,
+        ExternalUserTurnStartStrategy,
+        TranscriptionUserTurnStartStrategy,
+    )
 except (ImportError, AttributeError):
-    pass
-    TranscriptionUserTurnStartStrategy,
-)
+    ExternalUserTurnStartStrategy = None
+    TranscriptionUserTurnStartStrategy = None
 try:
     from pipecat.turns.user_start.vad_user_turn_start_strategy import (
-    VADUserTurnStartStrategy,
+        VADUserTurnStartStrategy,
+    )
 except (ImportError, AttributeError):
-    pass
-)
+    VADUserTurnStartStrategy = None
 try:
     from pipecat.turns.user_stop import (
-    ExternalUserTurnStopStrategy,
+        ExternalUserTurnStopStrategy,
+        SpeechTimeoutUserTurnStopStrategy,
+        TurnAnalyzerUserTurnStopStrategy,
+    )
 except (ImportError, AttributeError):
-    pass
-    SpeechTimeoutUserTurnStopStrategy,
-    TurnAnalyzerUserTurnStopStrategy,
-)
+    ExternalUserTurnStopStrategy = None
+    SpeechTimeoutUserTurnStopStrategy = None
+    TurnAnalyzerUserTurnStopStrategy = None
 try:
     from pipecat.turns.user_turn_strategies import UserTurnStrategies
 except (ImportError, AttributeError):
-    pass
+    UserTurnStrategies = None
 try:
     from pipecat.utils.enums import EndTaskReason, RealtimeFeedbackType
 except (ImportError, AttributeError):
-    pass
+    class EndTaskReason:
+        IDLE = "idle"
+        USER_ENDED = "user_ended"
+    class RealtimeFeedbackType:
+        pass
 
 # pipecat.utils.run_context is from Dograh's private fork — provide stubs
 try:

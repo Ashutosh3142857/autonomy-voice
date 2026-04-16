@@ -44,8 +44,6 @@ from api.services.telephony.transfer_event_protocol import (
     TransferEventType,
 )
 from api.utils.common import get_backend_endpoints
-from api.utils.telephony_helper import (
-
 # pipecat.utils.run_context is from Dograh's private fork — provide stubs
 try:
     from pipecat.utils.run_context import run_id_var, set_current_run_id, set_current_org_id, get_current_org_id, turn_var
@@ -57,6 +55,7 @@ except ImportError:
     def set_current_org_id(v): pass
     def get_current_org_id(): return None
 
+from api.utils.telephony_helper import (
     generic_hangup_response,
     normalize_webhook_data,
     numbers_match,

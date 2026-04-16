@@ -11,11 +11,12 @@ from api.services.pipecat.tracing_config import ensure_tracing
 from pipecat.frames.frames import LLMContextSummaryRequestFrame
 try:
     from pipecat.utils.context.llm_context_summarization import (
-    LLMContextSummarizationUtil,
+        LLMContextSummarizationUtil,
+        LLMContextSummaryConfig,
+    )
 except (ImportError, AttributeError):
-    pass
-    LLMContextSummaryConfig,
-)
+    LLMContextSummarizationUtil = None
+    LLMContextSummaryConfig = None
 try:
     from pipecat.utils.tracing.service_attributes import add_llm_span_attributes
 except (ImportError, AttributeError):

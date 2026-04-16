@@ -26,6 +26,8 @@ try:
     BaseSmartTurn,
     SmartTurnTimeoutException,
 )
+except (ImportError, AttributeError):
+    pass
 
 
 class WebSocketSmartTurnAnalyzer(BaseSmartTurn):
