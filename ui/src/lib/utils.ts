@@ -115,8 +115,8 @@ export function setStackRefreshCookie(refreshToken: string) {
   const expiryDate = new Date();
   expiryDate.setFullYear(expiryDate.getFullYear() + 1);
 
-  const isAutonomy VoiceDomain = window.location.hostname.endsWith('.autonomy-voice.com');
-  const cookieDomainPart = isAutonomy VoiceDomain ? '; domain=.autonomy-voice.com' : '';
+  const isAutonomyVoiceDomain = window.location.hostname.endsWith('.autonomy-voice.com');
+  const cookieDomainPart = isAutonomyVoiceDomain ? '; domain=.autonomy-voice.com' : '';
 
   document.cookie =
     `stack-refresh-${process.env.NEXT_PUBLIC_STACK_PROJECT_ID}=${refreshToken}; ` +

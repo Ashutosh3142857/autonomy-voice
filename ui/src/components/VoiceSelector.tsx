@@ -55,7 +55,7 @@ export const VoiceSelector: React.FC<VoiceSelectorProps> = ({
             deepgram: "deepgram",
             sarvam: "sarvam",
             cartesia: "cartesia",
-            autonomy-voice: "autonomy-voice",
+            "autonomy-voice": "autonomy-voice",
             rime: "rime",
         };
         return providerMap[providerName.toLowerCase()] || null;

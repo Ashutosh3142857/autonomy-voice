@@ -16,7 +16,7 @@ export function MCPSection() {
   const clientConfig = JSON.stringify(
     {
       mcpServers: {
-        autonomy-voice: {
+        "autonomy-voice": {
           url: endpoint,
           headers: { "X-API-Key": "YOUR_API_KEY" },
         },
