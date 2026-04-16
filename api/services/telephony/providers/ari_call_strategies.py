@@ -10,7 +10,10 @@ from loguru import logger
 try:
     from pipecat.serializers.call_strategies import HangupStrategy, TransferStrategy
 except (ImportError, AttributeError):
-    pass
+    class HangupStrategy:
+        async def execute_hangup(self, context): pass
+    class TransferStrategy:
+        async def execute_transfer(self, context): return False
 
 
 class ARIBridgeSwapStrategy(TransferStrategy):

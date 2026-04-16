@@ -16,7 +16,8 @@ from pipecat.frames.frames import (
 try:
     from pipecat.serializers.base_serializer import FrameSerializer
 except (ImportError, AttributeError):
-    pass
+    class FrameSerializer:
+        pass
 
 
 class InternalFrameSerializer(FrameSerializer):

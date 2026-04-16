@@ -7,7 +7,8 @@ from loguru import logger
 try:
     from pipecat.serializers.call_strategies import HangupStrategy
 except (ImportError, AttributeError):
-    pass
+    class HangupStrategy:
+        async def execute_hangup(self, context): pass
 
 
 class CloudonixHangupStrategy(HangupStrategy):
