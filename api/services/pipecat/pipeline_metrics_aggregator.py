@@ -4,19 +4,35 @@ from typing import Dict, Optional
 
 from loguru import logger
 
-from pipecat.frames.frames import (
-    CancelFrame,
-    EndFrame,
-    Frame,
-    MetricsFrame,
-    StartFrame,
-)
-from pipecat.metrics.metrics import (
-    LLMTokenUsage,
-    LLMUsageMetricsData,
-    TTSUsageMetricsData,
-)
-from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+try:
+    from pipecat.frames.frames import (
+        CancelFrame,
+        EndFrame,
+        Frame,
+        MetricsFrame,
+        StartFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    CancelFrame = None
+    EndFrame = None
+    Frame = None
+    MetricsFrame = None
+    StartFrame = None
+try:
+    from pipecat.metrics.metrics import (
+        LLMTokenUsage,
+        LLMUsageMetricsData,
+        TTSUsageMetricsData,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    LLMTokenUsage = None
+    LLMUsageMetricsData = None
+    TTSUsageMetricsData = None
+try:
+    from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+except (ImportError, AttributeError, ModuleNotFoundError):
+    FrameDirection = None
+    FrameProcessor = None
 
 
 class PipelineMetricsAggregator(FrameProcessor):

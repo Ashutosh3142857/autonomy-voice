@@ -43,8 +43,16 @@ try:
 except ImportError:
     pass
 
-from pipecat.services.deepgram.stt import DeepgramSTTService, DeepgramSTTSettings
-from pipecat.services.deepgram.tts import DeepgramTTSService, DeepgramTTSSettings
+try:
+    from pipecat.services.deepgram.stt import DeepgramSTTService, DeepgramSTTSettings
+except (ImportError, AttributeError, ModuleNotFoundError):
+    DeepgramSTTService = None
+    DeepgramSTTSettings = None
+try:
+    from pipecat.services.deepgram.tts import DeepgramTTSService, DeepgramTTSSettings
+except (ImportError, AttributeError, ModuleNotFoundError):
+    DeepgramTTSService = None
+    DeepgramTTSSettings = None
 # Autonomy Voice managed services (optional - only available with MPS service key)
 try:
     from pipecat.services.dograh.llm import DograhLLMService as AutonomyVoiceLLMService
@@ -56,7 +64,11 @@ except ImportError:
     AutonomyVoiceSTTSettings = None
     AutonomyVoiceTTSService = None
     AutonomyVoiceTTSSettings = None
-from pipecat.services.elevenlabs.tts import ElevenLabsTTSService, ElevenLabsTTSSettings
+try:
+    from pipecat.services.elevenlabs.tts import ElevenLabsTTSService, ElevenLabsTTSSettings
+except (ImportError, AttributeError, ModuleNotFoundError):
+    ElevenLabsTTSService = None
+    ElevenLabsTTSSettings = None
 try:
     from pipecat.services.gladia.stt import GladiaSTTService, GladiaSTTSettings
 except ImportError:
@@ -72,13 +84,27 @@ try:
 except ImportError:
     pass
 
-from pipecat.services.openai.base_llm import OpenAILLMSettings
-from pipecat.services.openai.llm import OpenAILLMService
-from pipecat.services.openai.stt import (
-    OpenAISTTService,
-    OpenAISTTSettings,
-)
-from pipecat.services.openai.tts import OpenAITTSService, OpenAITTSSettings
+try:
+    from pipecat.services.openai.base_llm import OpenAILLMSettings
+except (ImportError, AttributeError, ModuleNotFoundError):
+    OpenAILLMSettings = None
+try:
+    from pipecat.services.openai.llm import OpenAILLMService
+except (ImportError, AttributeError, ModuleNotFoundError):
+    OpenAILLMService = None
+try:
+    from pipecat.services.openai.stt import (
+        OpenAISTTService,
+        OpenAISTTSettings,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    OpenAISTTService = None
+    OpenAISTTSettings = None
+try:
+    from pipecat.services.openai.tts import OpenAITTSService, OpenAITTSSettings
+except (ImportError, AttributeError, ModuleNotFoundError):
+    OpenAITTSService = None
+    OpenAITTSSettings = None
 try:
     from pipecat.services.openrouter.llm import OpenRouterLLMService, OpenRouterLLMSettings
 except ImportError:

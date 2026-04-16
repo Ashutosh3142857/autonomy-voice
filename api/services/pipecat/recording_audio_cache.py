@@ -12,7 +12,10 @@ from typing import Awaitable, Callable, NamedTuple, Optional
 import numpy as np
 from loguru import logger
 
-from pipecat.audio.utils import SPEAKING_THRESHOLD
+try:
+    from pipecat.audio.utils import SPEAKING_THRESHOLD
+except (ImportError, AttributeError, ModuleNotFoundError):
+    SPEAKING_THRESHOLD = None
 
 from .audio_file_cache import (
     CACHE_DIR,

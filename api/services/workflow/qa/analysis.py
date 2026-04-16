@@ -25,7 +25,10 @@ from api.services.workflow.qa.tracing import (
     setup_langfuse_parent_context,
 )
 from api.utils.template_renderer import render_template
-from pipecat.processors.aggregators.llm_context import LLMContext
+try:
+    from pipecat.processors.aggregators.llm_context import LLMContext
+except (ImportError, AttributeError, ModuleNotFoundError):
+    LLMContext = None
 
 
 async def _run_llm_inference(

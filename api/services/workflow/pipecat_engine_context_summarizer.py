@@ -8,7 +8,10 @@ from loguru import logger
 from opentelemetry import trace
 
 from api.services.pipecat.tracing_config import ensure_tracing
-from pipecat.frames.frames import LLMContextSummaryRequestFrame
+try:
+    from pipecat.frames.frames import LLMContextSummaryRequestFrame
+except (ImportError, AttributeError, ModuleNotFoundError):
+    LLMContextSummaryRequestFrame = None
 try:
     from pipecat.utils.context.llm_context_summarization import (
         LLMContextSummarizationUtil,

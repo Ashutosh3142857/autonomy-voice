@@ -13,21 +13,45 @@ from typing import Dict, Optional, Tuple
 from loguru import logger
 
 from api.services.looptalk.internal_serializer import InternalFrameSerializer
-from pipecat.frames.frames import (
-    CancelFrame,
-    EndFrame,
-    InputAudioRawFrame,
-    OutputAudioRawFrame,
-    OutputDTMFFrame,
-    OutputDTMFUrgentFrame,
-    OutputImageRawFrame,
-    StartFrame,
-    StopFrame,
-)
-from pipecat.processors.frame_processor import FrameDirection
-from pipecat.transports.base_input import BaseInputTransport
-from pipecat.transports.base_output import BaseOutputTransport
-from pipecat.transports.base_transport import BaseTransport, TransportParams
+try:
+    from pipecat.frames.frames import (
+        CancelFrame,
+        EndFrame,
+        InputAudioRawFrame,
+        OutputAudioRawFrame,
+        OutputDTMFFrame,
+        OutputDTMFUrgentFrame,
+        OutputImageRawFrame,
+        StartFrame,
+        StopFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    CancelFrame = None
+    EndFrame = None
+    InputAudioRawFrame = None
+    OutputAudioRawFrame = None
+    OutputDTMFFrame = None
+    OutputDTMFUrgentFrame = None
+    OutputImageRawFrame = None
+    StartFrame = None
+    StopFrame = None
+try:
+    from pipecat.processors.frame_processor import FrameDirection
+except (ImportError, AttributeError, ModuleNotFoundError):
+    FrameDirection = None
+try:
+    from pipecat.transports.base_input import BaseInputTransport
+except (ImportError, AttributeError, ModuleNotFoundError):
+    BaseInputTransport = None
+try:
+    from pipecat.transports.base_output import BaseOutputTransport
+except (ImportError, AttributeError, ModuleNotFoundError):
+    BaseOutputTransport = None
+try:
+    from pipecat.transports.base_transport import BaseTransport, TransportParams
+except (ImportError, AttributeError, ModuleNotFoundError):
+    BaseTransport = None
+    TransportParams = None
 
 
 class InternalInputTransport(BaseInputTransport):

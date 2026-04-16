@@ -43,7 +43,10 @@ from api.services.pipecat.ws_sender_registry import (
     unregister_ws_sender,
 )
 from api.services.quota_service import check_autonomy_voice_quota
-from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
+try:
+    from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
+except (ImportError, AttributeError, ModuleNotFoundError):
+    SmallWebRTCConnection = None
 
 # pipecat.utils.run_context is from Dograh's private fork — provide stubs
 try:

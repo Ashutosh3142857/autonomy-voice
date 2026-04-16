@@ -13,7 +13,10 @@ from api.services.looptalk.internal_transport import (
     InternalTransportManager,
 )
 from api.services.pipecat.transport_setup import create_internal_transport
-from pipecat.pipeline.task import PipelineTask
+try:
+    from pipecat.pipeline.task import PipelineTask
+except (ImportError, AttributeError, ModuleNotFoundError):
+    PipelineTask = None
 
 from .core.pipeline_builder import LoopTalkPipelineBuilder
 from .core.recording_manager import RecordingManager

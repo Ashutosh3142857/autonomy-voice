@@ -32,10 +32,14 @@ try:
     from pipecat.adapters.schemas.function_schema import FunctionSchema
 except (ImportError, AttributeError):
     pass
-from pipecat.frames.frames import (
-    FunctionCallResultProperties,
-    TTSSpeakFrame,
-)
+try:
+    from pipecat.frames.frames import (
+        FunctionCallResultProperties,
+        TTSSpeakFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    FunctionCallResultProperties = None
+    TTSSpeakFrame = None
 try:
     from pipecat.services.llm_service import FunctionCallParams
 except (ImportError, AttributeError):

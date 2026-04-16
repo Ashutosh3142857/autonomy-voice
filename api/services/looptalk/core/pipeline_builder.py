@@ -23,15 +23,26 @@ from api.services.pipecat.service_factory import (
 from api.services.workflow.dto import ReactFlowDTO
 from api.services.workflow.pipecat_engine import PipecatEngine
 from api.services.workflow.workflow import WorkflowGraph
-from pipecat.pipeline.pipeline import Pipeline
-from pipecat.processors.aggregators.llm_response_universal import (
-    LLMContextAggregatorPair,
-)
-from pipecat.processors.filters.stt_mute_filter import (
-    STTMuteConfig,
-    STTMuteFilter,
-    STTMuteStrategy,
-)
+try:
+    from pipecat.pipeline.pipeline import Pipeline
+except (ImportError, AttributeError, ModuleNotFoundError):
+    Pipeline = None
+try:
+    from pipecat.processors.aggregators.llm_response_universal import (
+        LLMContextAggregatorPair,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    LLMContextAggregatorPair = None
+try:
+    from pipecat.processors.filters.stt_mute_filter import (
+        STTMuteConfig,
+        STTMuteFilter,
+        STTMuteStrategy,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    STTMuteConfig = None
+    STTMuteFilter = None
+    STTMuteStrategy = None
 
 
 class LoopTalkPipelineBuilder:

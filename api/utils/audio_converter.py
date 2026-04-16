@@ -11,7 +11,10 @@ import soundfile as sf
 # Add pipecat to path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent / "pipecat" / "src"))
 
-from pipecat.audio.utils import create_file_resampler
+try:
+    from pipecat.audio.utils import create_file_resampler
+except (ImportError, AttributeError, ModuleNotFoundError):
+    create_file_resampler = None
 
 
 async def convert_audio_sample_rate(input_path: str, output_sample_rates: list[int]):

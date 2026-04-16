@@ -6,10 +6,23 @@ from api.constants import (
     ENABLE_TRACING,
 )
 from api.services.pipecat.audio_config import AudioConfig
-from pipecat.pipeline.pipeline import Pipeline
-from pipecat.pipeline.task import PipelineParams, PipelineTask
-from pipecat.processors.aggregators.llm_context import LLMContext
-from pipecat.processors.audio.audio_buffer_processor import AudioBufferProcessor
+try:
+    from pipecat.pipeline.pipeline import Pipeline
+except (ImportError, AttributeError, ModuleNotFoundError):
+    Pipeline = None
+try:
+    from pipecat.pipeline.task import PipelineParams, PipelineTask
+except (ImportError, AttributeError, ModuleNotFoundError):
+    PipelineParams = None
+    PipelineTask = None
+try:
+    from pipecat.processors.aggregators.llm_context import LLMContext
+except (ImportError, AttributeError, ModuleNotFoundError):
+    LLMContext = None
+try:
+    from pipecat.processors.audio.audio_buffer_processor import AudioBufferProcessor
+except (ImportError, AttributeError, ModuleNotFoundError):
+    AudioBufferProcessor = None
 
 # pipecat.utils.run_context is from Dograh's private fork — provide stubs
 try:

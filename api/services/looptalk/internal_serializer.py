@@ -8,11 +8,16 @@
 
 from loguru import logger
 
-from pipecat.frames.frames import (
-    Frame,
-    InputAudioRawFrame,
-    OutputAudioRawFrame,
-)
+try:
+    from pipecat.frames.frames import (
+        Frame,
+        InputAudioRawFrame,
+        OutputAudioRawFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    Frame = None
+    InputAudioRawFrame = None
+    OutputAudioRawFrame = None
 try:
     from pipecat.serializers.base_serializer import FrameSerializer
 except (ImportError, AttributeError):

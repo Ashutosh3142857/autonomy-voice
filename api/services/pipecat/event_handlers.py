@@ -17,13 +17,24 @@ from api.services.posthog_client import capture_event
 from api.services.workflow.pipecat_engine import PipecatEngine
 from api.tasks.arq import enqueue_job
 from api.tasks.function_names import FunctionNames
-from pipecat.frames.frames import (
-    Frame,
-    LLMContextFrame,
-    TTSSpeakFrame,
-)
-from pipecat.pipeline.task import PipelineTask
-from pipecat.processors.audio.audio_buffer_processor import AudioBufferProcessor
+try:
+    from pipecat.frames.frames import (
+        Frame,
+        LLMContextFrame,
+        TTSSpeakFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    Frame = None
+    LLMContextFrame = None
+    TTSSpeakFrame = None
+try:
+    from pipecat.pipeline.task import PipelineTask
+except (ImportError, AttributeError, ModuleNotFoundError):
+    PipelineTask = None
+try:
+    from pipecat.processors.audio.audio_buffer_processor import AudioBufferProcessor
+except (ImportError, AttributeError, ModuleNotFoundError):
+    AudioBufferProcessor = None
 try:
     from pipecat.utils.enums import EndTaskReason
 except (ImportError, AttributeError):

@@ -13,14 +13,22 @@ from typing import Awaitable, Callable, Dict, Optional, Tuple
 import numpy as np
 from loguru import logger
 
-from pipecat.frames.frames import (
-    Frame,
-    OutputAudioRawFrame,
-    TTSAudioRawFrame,
-    TTSStartedFrame,
-    TTSStoppedFrame,
-    TTSTextFrame,
-)
+try:
+    from pipecat.frames.frames import (
+        Frame,
+        OutputAudioRawFrame,
+        TTSAudioRawFrame,
+        TTSStartedFrame,
+        TTSStoppedFrame,
+        TTSTextFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    Frame = None
+    OutputAudioRawFrame = None
+    TTSAudioRawFrame = None
+    TTSStartedFrame = None
+    TTSStoppedFrame = None
+    TTSTextFrame = None
 
 try:
     import soundfile as sf

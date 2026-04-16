@@ -15,9 +15,12 @@ from typing import TYPE_CHECKING
 
 from loguru import logger
 
-from pipecat.frames.frames import (
-    LLMMessagesAppendFrame,
-)
+try:
+    from pipecat.frames.frames import (
+        LLMMessagesAppendFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    LLMMessagesAppendFrame = None
 try:
     from pipecat.utils.enums import EndTaskReason
 except (ImportError, AttributeError):

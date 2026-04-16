@@ -10,13 +10,25 @@ from typing import Dict, Set
 
 from loguru import logger
 
-from pipecat.audio.utils import mix_audio
-from pipecat.frames.frames import (
-    Frame,
-    InputAudioRawFrame,
-    OutputAudioRawFrame,
-)
-from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+try:
+    from pipecat.audio.utils import mix_audio
+except (ImportError, AttributeError, ModuleNotFoundError):
+    mix_audio = None
+try:
+    from pipecat.frames.frames import (
+        Frame,
+        InputAudioRawFrame,
+        OutputAudioRawFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    Frame = None
+    InputAudioRawFrame = None
+    OutputAudioRawFrame = None
+try:
+    from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+except (ImportError, AttributeError, ModuleNotFoundError):
+    FrameDirection = None
+    FrameProcessor = None
 
 
 class LoopTalkAudioStreamer(FrameProcessor):

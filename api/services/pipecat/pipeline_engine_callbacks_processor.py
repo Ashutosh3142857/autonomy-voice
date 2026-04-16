@@ -3,15 +3,27 @@ from typing import Awaitable, Callable, Optional
 
 from loguru import logger
 
-from pipecat.frames.frames import (
-    Frame,
-    HeartbeatFrame,
-    LLMFullResponseStartFrame,
-    LLMTextFrame,
-    StartFrame,
-    TTSSpeakFrame,
-)
-from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+try:
+    from pipecat.frames.frames import (
+        Frame,
+        HeartbeatFrame,
+        LLMFullResponseStartFrame,
+        LLMTextFrame,
+        StartFrame,
+        TTSSpeakFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    Frame = None
+    HeartbeatFrame = None
+    LLMFullResponseStartFrame = None
+    LLMTextFrame = None
+    StartFrame = None
+    TTSSpeakFrame = None
+try:
+    from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+except (ImportError, AttributeError, ModuleNotFoundError):
+    FrameDirection = None
+    FrameProcessor = None
 
 
 class PipelineEngineCallbacksProcessor(FrameProcessor):

@@ -10,16 +10,30 @@ try:
     from pipecat.adapters.schemas.tools_schema import ToolsSchema
 except (ImportError, AttributeError):
     pass
-from pipecat.frames.frames import (
-    BotStartedSpeakingFrame,
-    BotStoppedSpeakingFrame,
-    CancelFrame,
-    EndFrame,
-    FunctionCallResultProperties,
-    TTSSpeakFrame,
-)
-from pipecat.pipeline.task import PipelineTask
-from pipecat.processors.aggregators.llm_context import LLMContext
+try:
+    from pipecat.frames.frames import (
+        BotStartedSpeakingFrame,
+        BotStoppedSpeakingFrame,
+        CancelFrame,
+        EndFrame,
+        FunctionCallResultProperties,
+        TTSSpeakFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    BotStartedSpeakingFrame = None
+    BotStoppedSpeakingFrame = None
+    CancelFrame = None
+    EndFrame = None
+    FunctionCallResultProperties = None
+    TTSSpeakFrame = None
+try:
+    from pipecat.pipeline.task import PipelineTask
+except (ImportError, AttributeError, ModuleNotFoundError):
+    PipelineTask = None
+try:
+    from pipecat.processors.aggregators.llm_context import LLMContext
+except (ImportError, AttributeError, ModuleNotFoundError):
+    LLMContext = None
 try:
     from pipecat.services.llm_service import FunctionCallParams
 except (ImportError, AttributeError):

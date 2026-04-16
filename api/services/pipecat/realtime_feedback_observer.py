@@ -29,26 +29,53 @@ from loguru import logger
 if TYPE_CHECKING:
     from api.services.pipecat.in_memory_buffers import InMemoryLogsBuffer
 
-from pipecat.frames.frames import (
-    BotStartedSpeakingFrame,
-    BotStoppedSpeakingFrame,
-    CancelFrame,
-    EndFrame,
-    ErrorFrame,
-    FunctionCallInProgressFrame,
-    FunctionCallResultFrame,
-    InterimTranscriptionFrame,
-    InterruptionFrame,
-    MetricsFrame,
-    StopFrame,
-    TranscriptionFrame,
-    TTSTextFrame,
-    UserMuteStartedFrame,
-    UserMuteStoppedFrame,
-)
-from pipecat.metrics.metrics import TTFBMetricsData
-from pipecat.observers.base_observer import BaseObserver, FramePushed
-from pipecat.processors.frame_processor import FrameDirection
+try:
+    from pipecat.frames.frames import (
+        BotStartedSpeakingFrame,
+        BotStoppedSpeakingFrame,
+        CancelFrame,
+        EndFrame,
+        ErrorFrame,
+        FunctionCallInProgressFrame,
+        FunctionCallResultFrame,
+        InterimTranscriptionFrame,
+        InterruptionFrame,
+        MetricsFrame,
+        StopFrame,
+        TranscriptionFrame,
+        TTSTextFrame,
+        UserMuteStartedFrame,
+        UserMuteStoppedFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    BotStartedSpeakingFrame = None
+    BotStoppedSpeakingFrame = None
+    CancelFrame = None
+    EndFrame = None
+    ErrorFrame = None
+    FunctionCallInProgressFrame = None
+    FunctionCallResultFrame = None
+    InterimTranscriptionFrame = None
+    InterruptionFrame = None
+    MetricsFrame = None
+    StopFrame = None
+    TranscriptionFrame = None
+    TTSTextFrame = None
+    UserMuteStartedFrame = None
+    UserMuteStoppedFrame = None
+try:
+    from pipecat.metrics.metrics import TTFBMetricsData
+except (ImportError, AttributeError, ModuleNotFoundError):
+    TTFBMetricsData = None
+try:
+    from pipecat.observers.base_observer import BaseObserver, FramePushed
+except (ImportError, AttributeError, ModuleNotFoundError):
+    BaseObserver = None
+    FramePushed = None
+try:
+    from pipecat.processors.frame_processor import FrameDirection
+except (ImportError, AttributeError, ModuleNotFoundError):
+    FrameDirection = None
 try:
     from pipecat.utils.enums import RealtimeFeedbackType
 except (ImportError, AttributeError):

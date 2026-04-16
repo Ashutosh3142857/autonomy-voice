@@ -63,20 +63,37 @@ try:
 except (ImportError, AttributeError):
     SmartTurnParams = None
     LocalSmartTurnAnalyzerV3 = None
-from pipecat.audio.vad.silero import SileroVADAnalyzer
-from pipecat.audio.vad.vad_analyzer import VADParams
+try:
+    from pipecat.audio.vad.silero import SileroVADAnalyzer
+except (ImportError, AttributeError, ModuleNotFoundError):
+    SileroVADAnalyzer = None
+try:
+    from pipecat.audio.vad.vad_analyzer import VADParams
+except (ImportError, AttributeError, ModuleNotFoundError):
+    VADParams = None
 try:
     from pipecat.extensions.voicemail.voicemail_detector import VoicemailDetector
 except (ImportError, AttributeError):
     VoicemailDetector = None
     pass
-from pipecat.pipeline.base_task import PipelineTaskParams
-from pipecat.processors.aggregators.llm_response_universal import (
-    LLMAssistantAggregatorParams,
-    LLMContextAggregatorPair,
-    LLMUserAggregatorParams,
-)
-from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
+try:
+    from pipecat.pipeline.base_task import PipelineTaskParams
+except (ImportError, AttributeError, ModuleNotFoundError):
+    PipelineTaskParams = None
+try:
+    from pipecat.processors.aggregators.llm_response_universal import (
+        LLMAssistantAggregatorParams,
+        LLMContextAggregatorPair,
+        LLMUserAggregatorParams,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    LLMAssistantAggregatorParams = None
+    LLMContextAggregatorPair = None
+    LLMUserAggregatorParams = None
+try:
+    from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
+except (ImportError, AttributeError, ModuleNotFoundError):
+    SmallWebRTCConnection = None
 try:
     from pipecat.turns.user_mute import (
         CallbackUserMuteStrategy,

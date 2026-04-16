@@ -22,17 +22,31 @@ from api.services.workflow.pipecat_engine_context_composer import (
     RECORDING_MARKER,
     TTS_MARKER,
 )
-from pipecat.frames.frames import (
-    Frame,
-    InterruptionFrame,
-    LLMFullResponseEndFrame,
-    LLMTextFrame,
-    TTSAudioRawFrame,
-    TTSStartedFrame,
-    TTSStoppedFrame,
-    TTSTextFrame,
-)
-from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+try:
+    from pipecat.frames.frames import (
+        Frame,
+        InterruptionFrame,
+        LLMFullResponseEndFrame,
+        LLMTextFrame,
+        TTSAudioRawFrame,
+        TTSStartedFrame,
+        TTSStoppedFrame,
+        TTSTextFrame,
+    )
+except (ImportError, AttributeError, ModuleNotFoundError):
+    Frame = None
+    InterruptionFrame = None
+    LLMFullResponseEndFrame = None
+    LLMTextFrame = None
+    TTSAudioRawFrame = None
+    TTSStartedFrame = None
+    TTSStoppedFrame = None
+    TTSTextFrame = None
+try:
+    from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+except (ImportError, AttributeError, ModuleNotFoundError):
+    FrameDirection = None
+    FrameProcessor = None
 
 
 class RecordingRouterProcessor(FrameProcessor):
