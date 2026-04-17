@@ -96,7 +96,7 @@ const features = [
 
 export default function OverviewPage() {
   const { user, provider } = useAuth();
-  const firstName = user?.displayName?.split(' ')[0] || user?.email?.split('@')[0] || null;
+  const firstName = user?.displayName?.split(" ")[0] || (user as any)?.email?.split("@")[0] || null;
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--background)' }}>
