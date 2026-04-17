@@ -56,7 +56,7 @@ const features = [
     ),
     title: "Models & Providers",
     description: "Connect any LLM, STT, or TTS provider — OpenAI, Deepgram, ElevenLabs, and more.",
-    href: "/models",
+    href: "/model-configurations",
     cta: "Configure Models",
   },
   {
