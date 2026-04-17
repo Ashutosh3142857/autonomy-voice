@@ -237,13 +237,28 @@ export function AppSidebar() {
               href="/"
               className="flex items-center gap-2 px-2"
             >
-              <Image
-                src="/logo.png"
-                alt="Autonomy Voice"
-                width={28}
-                height={28}
-                className="rounded-sm"
-              />
+              <svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style={{flexShrink: 0}}>
+                <defs>
+                  <linearGradient id="al1" x1="0%" y1="0%" x2="60%" y2="100%">
+                    <stop offset="0%" stopColor="#8b21e8"/>
+                    <stop offset="100%" stopColor="#3b0a8a"/>
+                  </linearGradient>
+                  <linearGradient id="al2" x1="100%" y1="0%" x2="40%" y2="100%">
+                    <stop offset="0%" stopColor="#9d2ef5"/>
+                    <stop offset="100%" stopColor="#4a0fa3"/>
+                  </linearGradient>
+                  <linearGradient id="al3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#6010b8"/>
+                    <stop offset="100%" stopColor="#1a0050"/>
+                  </linearGradient>
+                </defs>
+                <path d="M18,178 C16,174 14,168 18,162 L62,28 C65,18 72,14 80,16 C88,18 90,26 87,34 L44,168 C42,176 36,182 28,181 C22,180 19,179 18,178Z" fill="url(#al1)"/>
+                <path d="M28,178 L70,44 L80,30 L75,24 L55,26 L36,172Z" fill="url(#al3)" opacity="0.5"/>
+                <path d="M114,34 C111,24 116,16 126,16 C134,16 140,22 142,30 L182,150 C185,160 182,170 174,174 C166,178 158,172 155,162 L126,88 L158,168 C162,178 156,186 146,185 C138,184 132,176 130,166 L94,36 C91,26 96,18 106,17 C112,16 116,22 114,34Z" fill="url(#al2)"/>
+                <path d="M126,20 L120,22 L110,28 L146,156 L138,170 L155,165 L126,88 L160,162 L168,158Z" fill="url(#al3)" opacity="0.5"/>
+                <path d="M50,116 C48,108 54,102 62,102 L138,102 C146,102 150,108 148,116 C146,124 140,128 132,128 L60,128 C52,128 52,124 50,116Z" fill="url(#al1)"/>
+                <path d="M30,160 C28,148 34,136 46,128 L62,128 C58,136 56,148 60,160 C64,172 60,180 50,180 C38,180 32,172 30,160Z" fill="url(#al2)"/>
+              </svg>
               <span className="text-xl font-bold">Autonomy Voice</span>
               {versionInfo && (
                 <span className="text-xs font-normal text-muted-foreground">
@@ -255,7 +270,27 @@ export function AppSidebar() {
           {/* Collapsed logo icon */}
           {effectiveState === "collapsed" && (
             <Link href="/" className="mx-auto flex items-center justify-center mb-1">
-              <Image src="/logo.png" alt="Autonomy Voice" width={24} height={24} className="rounded-sm" />
+              <svg width="24" height="24" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="al1c" x1="0%" y1="0%" x2="60%" y2="100%">
+                    <stop offset="0%" stopColor="#8b21e8"/>
+                    <stop offset="100%" stopColor="#3b0a8a"/>
+                  </linearGradient>
+                  <linearGradient id="al2c" x1="100%" y1="0%" x2="40%" y2="100%">
+                    <stop offset="0%" stopColor="#9d2ef5"/>
+                    <stop offset="100%" stopColor="#4a0fa3"/>
+                  </linearGradient>
+                  <linearGradient id="al3c" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#6010b8"/>
+                    <stop offset="100%" stopColor="#1a0050"/>
+                  </linearGradient>
+                </defs>
+                <path d="M18,178 C16,174 14,168 18,162 L62,28 C65,18 72,14 80,16 C88,18 90,26 87,34 L44,168 C42,176 36,182 28,181 C22,180 19,179 18,178Z" fill="url(#al1c)"/>
+                <path d="M28,178 L70,44 L80,30 L75,24 L55,26 L36,172Z" fill="url(#al3c)" opacity="0.5"/>
+                <path d="M114,34 C111,24 116,16 126,16 C134,16 140,22 142,30 L182,150 C185,160 182,170 174,174 C166,178 158,172 155,162 L126,88 L158,168 C162,178 156,186 146,185 C138,184 132,176 130,166 L94,36 C91,26 96,18 106,17 C112,16 116,22 114,34Z" fill="url(#al2c)"/>
+                <path d="M50,116 C48,108 54,102 62,102 L138,102 C146,102 150,108 148,116 C146,124 140,128 132,128 L60,128 C52,128 52,124 50,116Z" fill="url(#al1c)"/>
+                <path d="M30,160 C28,148 34,136 46,128 L62,128 C58,136 56,148 60,160 C64,172 60,180 50,180 C38,180 32,172 30,160Z" fill="url(#al2c)"/>
+              </svg>
             </Link>
           )}
           {/* Toggle button - center it when collapsed */}
