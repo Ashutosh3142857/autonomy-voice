@@ -439,19 +439,41 @@ export default function ConfigureTelephonyPage() {
                     </div>
                   </div>
                 ) : selectedProvider === "twilio" || selectedProvider === "vonage" ? (
-                  <div className="aspect-video">
-                    <iframe
-                      style={{ border: 0 }}
-                      width="100%"
-                      height="100%"
-                      src={
-                        selectedProvider === "twilio"
-                          ? "https://www.youtube.com/embed/jlPD4CSJHHI"
-                          : "https://www.tella.tv/video/configuring-telephony-on-autonomy-voice-with-vonage-3wvo/embed?b=0&title=1&a=1&loop=0&t=0&muted=0&wt=0"
-                      }
-                      allowFullScreen
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    />
+                  <div className="aspect-video bg-muted rounded-lg border border-border flex flex-col items-center justify-center gap-4 p-8">
+                    <div className="flex flex-col items-center gap-3">
+                      <svg width="48" height="48" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <linearGradient id="vl1" x1="0%" y1="0%" x2="60%" y2="100%">
+                            <stop offset="0%" stopColor="#8b21e8"/>
+                            <stop offset="100%" stopColor="#3b0a8a"/>
+                          </linearGradient>
+                          <linearGradient id="vl2" x1="100%" y1="0%" x2="40%" y2="100%">
+                            <stop offset="0%" stopColor="#9d2ef5"/>
+                            <stop offset="100%" stopColor="#4a0fa3"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M18,178 C16,174 14,168 18,162 L62,28 C65,18 72,14 80,16 C88,18 90,26 87,34 L44,168 C42,176 36,182 28,181 C22,180 19,179 18,178Z" fill="url(#vl1)"/>
+                        <path d="M114,34 C111,24 116,16 126,16 C134,16 140,22 142,30 L182,150 C185,160 182,170 174,174 C166,178 158,172 155,162 L126,88 L158,168 C162,178 156,186 146,185 C138,184 132,176 130,166 L94,36 C91,26 96,18 106,17 C112,16 116,22 114,34Z" fill="url(#vl2)"/>
+                        <path d="M50,116 C48,108 54,102 62,102 L138,102 C146,102 150,108 148,116 C146,124 140,128 132,128 L60,128 C52,128 52,124 50,116Z" fill="url(#vl1)"/>
+                      </svg>
+                      <p className="text-lg font-semibold text-foreground">
+                        Autonomy Voice — {selectedProvider === "twilio" ? "Twilio" : "Vonage"} Setup Guide
+                      </p>
+                      <p className="text-sm text-muted-foreground text-center max-w-md">
+                        Follow the step-by-step instructions below to configure your {selectedProvider === "twilio" ? "Twilio" : "Vonage"} account with Autonomy Voice.
+                        Video tutorial coming soon.
+                      </p>
+                    </div>
+                    <a
+                      href={selectedProvider === "twilio"
+                        ? "https://docs.autonomy-voice.com/integrations/telephony/twilio"
+                        : "https://docs.autonomy-voice.com/integrations/telephony/vonage"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity"
+                    >
+                      View Setup Documentation →
+                    </a>
                   </div>
                 ) : selectedProvider === "vobiz" ? (
                   <div className="space-y-4 text-sm">
