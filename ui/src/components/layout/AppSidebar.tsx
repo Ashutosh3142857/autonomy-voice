@@ -229,13 +229,13 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon" className="border-r">
-      <SidebarHeader className="border-b px-2 py-3">
+      <SidebarHeader className="border-b px-3 py-4" style={{background: 'linear-gradient(180deg, oklch(from var(--av-purple-500) l c h / 0.04) 0%, transparent 100%)'}}>
         <div className="flex items-center justify-between">
           {/* Logo - only show when expanded */}
           {effectiveState === "expanded" && (
             <Link
               href="/"
-              className="flex items-center gap-2 px-2"
+              className="flex items-center gap-2.5 px-1"
             >
               <svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style={{flexShrink: 0}}>
                 <defs>
@@ -259,7 +259,10 @@ export function AppSidebar() {
                 <path d="M50,116 C48,108 54,102 62,102 L138,102 C146,102 150,108 148,116 C146,124 140,128 132,128 L60,128 C52,128 52,124 50,116Z" fill="url(#al1)"/>
                 <path d="M30,160 C28,148 34,136 46,128 L62,128 C58,136 56,148 60,160 C64,172 60,180 50,180 C38,180 32,172 30,160Z" fill="url(#al2)"/>
               </svg>
-              <span className="text-xl font-bold">Autonomy Voice</span>
+              <div className="flex flex-col leading-none">
+                <span className="text-[15px] font-bold tracking-tight" style={{fontFamily: "'Syne', sans-serif", letterSpacing: '-0.02em'}}>Autonomy Voice</span>
+                <span className="text-[10px] font-semibold tracking-widest uppercase" style={{color: 'var(--av-purple-400)', opacity: 0.8}}>AI Platform</span>
+              </div>
               {versionInfo && (
                 <span className="text-xs font-normal text-muted-foreground">
                   v{versionInfo.ui}
